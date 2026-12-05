@@ -8,7 +8,7 @@ import { LaneRow } from '../lane-row/lane-row';
   imports: [ArrowLink, LaneRow],
   template: `
     <app-lane-row>
-      <ul lane class="tags label muted" aria-label="Technologies">
+      <ul lane class="tags label" aria-label="Technologies">
         @for (tag of project().tags; track tag) {
           <li>{{ tag }}</li>
         }
@@ -32,9 +32,22 @@ import { LaneRow } from '../lane-row/lane-row';
     }
     .tags {
       display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
       flex-direction: column;
       gap: 8px;
-      padding-top: 14px;
+      padding-top: 12px;
+    }
+    .tags li {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--color-accent-tint);
+      color: var(--color-accent-deep);
+    }
+    @media (max-width: 900px) {
+      .tags {
+        flex-direction: row;
+      }
     }
     .project {
       display: flex;

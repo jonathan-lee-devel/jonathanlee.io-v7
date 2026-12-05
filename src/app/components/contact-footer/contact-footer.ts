@@ -30,7 +30,7 @@ import { ArrowLink } from '../arrow-link/arrow-link';
       flex-direction: column;
       gap: 96px;
       padding: 112px var(--gutter) 48px;
-      background: var(--color-accent);
+      background: var(--color-brand);
       color: var(--color-on-accent);
     }
     .footer :focus-visible {

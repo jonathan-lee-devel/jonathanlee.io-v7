@@ -33,7 +33,7 @@ import { LaneRow } from '../lane-row/lane-row';
     .items li:not(:last-child)::after {
       content: '/' / '';
       padding-left: 12px;
-      color: var(--color-separator);
+      color: var(--color-accent-soft);
     }
   `,
 })

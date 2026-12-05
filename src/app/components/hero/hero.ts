@@ -8,11 +8,11 @@ import { ArrowLink } from '../arrow-link/arrow-link';
   template: `
     <section class="hero" aria-labelledby="hero-name">
       <p class="eyebrow label"><span class="dot" aria-hidden="true"></span>{{ headline() }}</p>
-      <h1 id="hero-name" class="name">{{ name() }}.</h1>
+      <h1 id="hero-name" class="name">{{ name() }}<span class="stop">.</span></h1>
       <div class="footer">
         <div class="intro">
           <p class="bio">{{ bio() }}</p>
-          <p class="muted">{{ currently() }}</p>
+          <p class="currently muted">{{ currently() }}</p>
         </div>
         <div class="meta label">
           <p class="muted">{{ location() }}</p>
@@ -59,6 +59,13 @@ import { ArrowLink } from '../arrow-link/arrow-link';
       align-items: flex-end;
       gap: 40px 80px;
       padding-top: 24px;
+    }
+    .stop {
+      color: var(--color-accent);
+    }
+    .currently {
+      padding-left: 16px;
+      border-left: 2px solid var(--color-accent);
     }
     .intro {
       display: flex;

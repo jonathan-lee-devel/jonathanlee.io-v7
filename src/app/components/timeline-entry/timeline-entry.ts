@@ -9,6 +9,9 @@ import { LaneRow } from '../lane-row/lane-row';
     <app-lane-row>
       <div lane class="meta">
         <p class="label" [class.current]="current()">{{ period() }}</p>
+        @if (current()) {
+          <p class="badge label">Current role</p>
+        }
         <p class="location muted">{{ location() }}</p>
       </div>
       <h3 class="heading">
@@ -31,6 +34,14 @@ import { LaneRow } from '../lane-row/lane-row';
     }
     .current {
       color: var(--color-accent);
+    }
+    .badge {
+      align-self: flex-start;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--color-accent-tint);
+      color: var(--color-accent-deep);
+      font-size: 12px;
     }
     .location {
       font-size: 15px;

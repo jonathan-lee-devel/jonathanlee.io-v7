@@ -15,6 +15,19 @@ import { Component, input } from '@angular/core';
       flex-direction: column;
       gap: 10px;
     }
+    li {
+      position: relative;
+      padding-left: 22px;
+    }
+    li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      background: var(--color-accent);
+    }
   `,
 })
 export class BulletList {

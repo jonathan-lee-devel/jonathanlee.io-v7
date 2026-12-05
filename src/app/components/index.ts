@@ -7,4 +7,5 @@ export { PageSection } from './page-section/page-section';
 export { ProjectEntry } from './project-entry/project-entry';
 export { SiteHeader, type NavItem } from './site-header/site-header';
 export { SkillRow } from './skill-row/skill-row';
+export { ThemeToggle } from './theme-toggle/theme-toggle';
 export { TimelineEntry } from './timeline-entry/timeline-entry';

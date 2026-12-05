@@ -24,7 +24,7 @@
     }
   </app-page-section>
 
-  <app-page-section sectionId="skills" heading="Skills" [index]="2" [total]="nav.length" ruled>
+  <app-page-section sectionId="skills" heading="Skills" [index]="2" [total]="nav.length" ruled tinted>
     @for (group of skillGroups; track group.label) {
       <app-skill-row [group]="group" />
     }
@@ -36,7 +36,7 @@
     }
   </app-page-section>
 
-  <app-page-section sectionId="education" heading="Education" [index]="4" [total]="nav.length">
+  <app-page-section sectionId="education" heading="Education" [index]="4" [total]="nav.length" tinted>
     @for (degree of education; track degree.degree) {
       <app-timeline-entry [period]="degree.period" [location]="degree.location" [heading]="degree.degree">
         <p class="muted">{{ degree.institution }}</p>

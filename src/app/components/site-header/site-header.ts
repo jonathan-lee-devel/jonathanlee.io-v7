@@ -1,4 +1,5 @@
 import { Component, input } from '@angular/core';
+import { ThemeToggle } from '../theme-toggle/theme-toggle';
 
 export interface NavItem {
   readonly label: string;
@@ -7,19 +8,23 @@ export interface NavItem {
 
 @Component({
   selector: 'app-site-header',
+  imports: [ThemeToggle],
   template: `
     <a class="skip-link label" href="#main">Skip to content</a>
     <header class="header">
       <a class="wordmark" href="/" aria-label="jonathanlee.io — home">
         jonathanlee<span class="accent">.io</span>
       </a>
-      <nav aria-label="Primary">
-        <ul class="nav label">
-          @for (item of items(); track item.fragment) {
-            <li><a [href]="'#' + item.fragment">{{ item.label }}</a></li>
-          }
-        </ul>
-      </nav>
+      <div class="actions">
+        <nav aria-label="Primary">
+          <ul class="nav label">
+            @for (item of items(); track item.fragment) {
+              <li><a [href]="'#' + item.fragment">{{ item.label }}</a></li>
+            }
+          </ul>
+        </nav>
+        <app-theme-toggle />
+      </div>
     </header>
   `,
   styles: `
@@ -40,6 +45,11 @@ export interface NavItem {
     .accent {
       color: var(--color-accent);
     }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 16px 40px;
+    }
     .nav {
       display: flex;
       flex-wrap: wrap;
@@ -56,7 +66,7 @@ export interface NavItem {
       left: 16px;
       top: -48px;
       padding: 8px 12px;
-      background: var(--color-accent);
+      background: var(--color-brand);
       color: var(--color-on-accent);
     }
     .skip-link:focus {

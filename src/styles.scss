@@ -1,12 +1,34 @@
-// Design tokens — "editorial" palette: pure white × cobalt.
+// Design tokens — "editorial" palette: pure white × cobalt, with an inky dark counterpart.
+// Theme resolution: explicit [data-theme] on <html> (set by ThemeService and the
+// pre-paint script in index.html) wins; otherwise follow the OS preference.
+@mixin dark-tokens {
+  color-scheme: dark;
+  --color-bg: #0b0c10;
+  --color-ink: #f2f2f4;
+  --color-body: #c9cad1;
+  --color-muted: #9a9ca8;
+  --color-rule: #24262e;
+  --color-accent: #8aa0ff;
+  --color-accent-deep: #c3cdff;
+  --color-accent-soft: #3d4a8c;
+  --color-accent-tint: #121731;
+  --color-accent-rule: #232b52;
+}
+
 :root {
+  color-scheme: light;
   --color-bg: #ffffff;
   --color-ink: #0a0a0a;
   --color-body: #2a2a2a;
   --color-muted: #5c5c5c;
   --color-rule: #e6e6e6;
-  --color-separator: #c4c4c4;
   --color-accent: #1f3fd8;
+  --color-accent-deep: #142a9e;
+  --color-accent-soft: #b9c4f4;
+  --color-accent-tint: #eef1fd;
+  --color-accent-rule: #d6ddf9;
+  // Solid brand surface (footer, skip link) — identical in both themes.
+  --color-brand: #1f3fd8;
   --color-on-accent: #ffffff;
 
   --font-sans: 'Inter', system-ui, sans-serif;
@@ -15,6 +37,16 @@
   --gutter: clamp(24px, 8.33vw, 120px);
   --lane: 320px;
   --section-space: clamp(64px, 8vw, 96px);
+}
+
+:root[data-theme='dark'] {
+  @include dark-tokens;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include dark-tokens;
+  }
 }
 
 *,
