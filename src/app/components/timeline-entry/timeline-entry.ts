@@ -97,6 +97,61 @@ import { LaneRow } from '../lane-row/lane-row';
     .body.tight {
       padding-top: 8px;
     }
+    @media (max-width: 600px) {
+      :host {
+        --lane-row-padding: 20px 0 24px;
+      }
+      /* Period left, location right; the current-role badge sits on its own line above. */
+      .meta {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 12px;
+      }
+      .badge {
+        grid-row: 1;
+        grid-column: 1 / -1;
+        justify-self: start;
+        padding: 0 8px;
+        font-size: 11px;
+        line-height: 18px;
+      }
+      .location {
+        font-size: 13px;
+        line-height: 16px;
+        white-space: nowrap;
+      }
+      .title-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 19px;
+        line-height: 25px;
+      }
+      .heading {
+        font-size: 19px;
+        line-height: 25px;
+      }
+      .logo {
+        flex-shrink: 0;
+        margin-left: 0;
+        width: 26px;
+        height: 26px;
+      }
+      .logo img {
+        width: 18px;
+        height: 18px;
+      }
+      .body {
+        padding-top: 12px;
+        font-size: 15px;
+        line-height: 22px;
+      }
+      .body.tight {
+        padding-top: 4px;
+      }
+    }
   `,
 })
 export class TimelineEntry {

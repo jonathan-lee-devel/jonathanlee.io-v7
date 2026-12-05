@@ -67,6 +67,15 @@
   --section-space-bottom: 32px;
 }
 
+// Phone layout: tighter gutter and section rhythm (see the "Mobile" Paper artboards).
+@media (max-width: 600px) {
+  :root {
+    --gutter: 20px;
+    --section-space-top: 20px;
+    --section-space-bottom: 8px;
+  }
+}
+
 :root[data-theme='dark'] {
   @include dark-tokens;
 }
@@ -131,6 +140,10 @@ a {
   line-height: 16px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+
+  @media (max-width: 600px) {
+    font-size: 12px;
+  }
 }
 
 .muted {

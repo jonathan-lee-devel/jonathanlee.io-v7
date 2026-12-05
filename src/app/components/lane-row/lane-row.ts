@@ -31,10 +31,11 @@ import { Component } from '@angular/core';
       :host {
         flex-direction: column;
         align-items: stretch;
-        gap: 12px;
+        gap: var(--lane-row-gap, 12px);
       }
       .lane {
         width: auto;
+        order: var(--lane-row-lane-order, 0);
       }
     }
   `,

@@ -62,6 +62,24 @@ export interface NavItem {
     .nav a:hover {
       color: var(--color-accent);
     }
+    @media (max-width: 600px) {
+      /* Wordmark and toggle share the top row; the nav spans the row beneath. */
+      .header {
+        gap: 12px 0;
+        padding: 16px var(--gutter) 14px;
+      }
+      .actions {
+        display: contents;
+      }
+      nav {
+        order: 1;
+        width: 100%;
+      }
+      .nav {
+        justify-content: space-between;
+        gap: 8px 16px;
+      }
+    }
     .skip-link {
       position: absolute;
       left: 16px;

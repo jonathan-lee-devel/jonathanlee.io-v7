@@ -94,6 +94,44 @@ import { ArrowLink } from '../arrow-link/arrow-link';
       gap: 12px 28px;
       color: var(--color-accent);
     }
+    @media (max-width: 600px) {
+      .hero {
+        padding: 28px var(--gutter);
+      }
+      .eyebrow {
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .dot {
+        margin-top: 4px;
+      }
+      .name {
+        font-size: 60px;
+        line-height: 58px;
+      }
+      .footer {
+        gap: 26px;
+        padding-top: 12px;
+      }
+      .intro {
+        gap: 14px;
+      }
+      .bio {
+        font-size: 18px;
+        line-height: 27px;
+      }
+      .currently {
+        padding-left: 14px;
+        font-size: 15px;
+        line-height: 23px;
+      }
+      .meta {
+        gap: 10px;
+      }
+      .links {
+        gap: 10px 24px;
+      }
+    }
   `,
 })
 export class Hero {

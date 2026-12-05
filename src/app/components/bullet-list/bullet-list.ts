@@ -28,6 +28,19 @@ import { Component, input } from '@angular/core';
       height: 6px;
       background: var(--color-accent);
     }
+    @media (max-width: 600px) {
+      .list {
+        gap: 8px;
+      }
+      li {
+        padding-left: 17px;
+      }
+      li::before {
+        top: 9px;
+        width: 5px;
+        height: 5px;
+      }
+    }
   `,
 })
 export class BulletList {

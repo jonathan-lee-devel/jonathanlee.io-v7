@@ -35,6 +35,16 @@ export type SectionSurface = 'experience' | 'skills' | 'projects' | 'education';
       letter-spacing: -0.04em;
       padding-bottom: 56px;
     }
+    @media (max-width: 600px) {
+      .title {
+        font-size: 36px;
+        line-height: 40px;
+        padding-bottom: 20px;
+      }
+      .ruled {
+        margin-bottom: 20px;
+      }
+    }
   `,
 })
 export class PageSection {

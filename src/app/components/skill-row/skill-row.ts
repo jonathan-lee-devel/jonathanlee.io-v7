@@ -35,6 +35,20 @@ import { LaneRow } from '../lane-row/lane-row';
       padding-left: 12px;
       color: var(--color-accent-soft);
     }
+    @media (max-width: 600px) {
+      :host {
+        --lane-row-padding: 14px 0;
+        --lane-row-gap: 6px;
+      }
+      .items {
+        gap: 0 8px;
+        font-size: 19px;
+        line-height: 25px;
+      }
+      .items li:not(:last-child)::after {
+        padding-left: 8px;
+      }
+    }
   `,
 })
 export class SkillRow {

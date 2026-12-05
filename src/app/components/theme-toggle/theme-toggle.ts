@@ -42,6 +42,16 @@ import { ThemeService } from '../../theme/theme.service';
       stroke-linecap: round;
       stroke-linejoin: round;
     }
+    @media (max-width: 600px) {
+      .toggle {
+        width: 36px;
+        height: 36px;
+      }
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
     .hidden {
       display: none;
     }

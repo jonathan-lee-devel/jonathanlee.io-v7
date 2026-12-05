@@ -84,6 +84,59 @@ import { LaneRow } from '../lane-row/lane-row';
       padding-top: 14px;
       color: var(--color-accent);
     }
+    @media (max-width: 600px) {
+      :host {
+        --lane-row-padding: 24px 0 28px;
+        --lane-row-gap: 14px;
+        /* Tags drop below the description. */
+        --lane-row-lane-order: 1;
+      }
+      :host:last-child {
+        --lane-row-padding: 24px 0 20px;
+      }
+      .tags {
+        gap: 6px;
+        padding-top: 0;
+        font-size: 11px;
+        line-height: 18px;
+      }
+      .tags li {
+        padding: 2px 8px;
+      }
+      /* Flatten the text column so the GitHub link can share the name's row. */
+      .project {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px 12px;
+      }
+      .text {
+        display: contents;
+      }
+      .name {
+        grid-row: 1;
+        align-self: baseline;
+        font-size: 34px;
+        line-height: 38px;
+      }
+      .link {
+        grid-row: 1;
+        grid-column: 2;
+        align-self: baseline;
+        padding-top: 0;
+      }
+      .summary,
+      .description {
+        grid-column: 1 / -1;
+      }
+      .summary {
+        font-size: 17px;
+        line-height: 24px;
+      }
+      .description {
+        font-size: 15px;
+        line-height: 22px;
+      }
+    }
   `,
 })
 export class ProjectEntry {

@@ -77,6 +77,35 @@ import { ArrowLink } from '../arrow-link/arrow-link';
       padding-top: 24px;
       border-top: 1px solid rgb(255 255 255 / 50%);
     }
+    @media (max-width: 600px) {
+      .footer {
+        gap: 28px;
+        padding: 32px var(--gutter) 24px;
+      }
+      .cta {
+        gap: 28px;
+      }
+      .headline {
+        gap: 20px;
+      }
+      .title {
+        font-size: 60px;
+        line-height: 58px;
+      }
+      .links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        font-size: 18px;
+        line-height: 24px;
+      }
+      .legal {
+        flex-direction: column;
+        gap: 6px;
+        padding-top: 20px;
+        font-size: 11px;
+      }
+    }
   `,
 })
 export class ContactFooter {
