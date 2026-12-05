@@ -29,8 +29,8 @@ import { ArrowLink } from '../arrow-link/arrow-link';
     .hero {
       display: flex;
       flex-direction: column;
-      gap: 40px;
-      padding: clamp(64px, 8vw, 120px) var(--gutter);
+      gap: 8px;
+      padding: clamp(64px, 8vw, 120px) var(--gutter) 28px;
     }
     .eyebrow {
       display: flex;
@@ -47,9 +47,9 @@ import { ArrowLink } from '../arrow-link/arrow-link';
     }
     .name {
       max-width: 8ch;
-      font-size: clamp(64px, 10.5vw, 152px);
+      font-size: clamp(48px, 5.2vw, 75px);
       font-weight: 700;
-      line-height: 0.9;
+      line-height: 1;
       letter-spacing: -0.05em;
     }
     .footer {
@@ -65,7 +65,6 @@ import { ArrowLink } from '../arrow-link/arrow-link';
     }
     .currently {
       padding-left: 16px;
-      border-left: 2px solid var(--color-accent);
     }
     .intro {
       display: flex;
