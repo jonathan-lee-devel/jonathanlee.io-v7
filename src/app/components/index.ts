@@ -3,7 +3,7 @@ export { BulletList } from './bullet-list/bullet-list';
 export { ContactFooter } from './contact-footer/contact-footer';
 export { Hero } from './hero/hero';
 export { LaneRow } from './lane-row/lane-row';
-export { PageSection } from './page-section/page-section';
+export { PageSection, type SectionSurface } from './page-section/page-section';
 export { ProjectEntry } from './project-entry/project-entry';
 export { SiteHeader, type NavItem } from './site-header/site-header';
 export { SkillRow } from './skill-row/skill-row';

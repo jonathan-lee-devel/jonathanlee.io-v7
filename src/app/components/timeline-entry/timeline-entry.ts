@@ -39,7 +39,7 @@ import { LaneRow } from '../lane-row/lane-row';
       align-self: flex-start;
       padding: 2px 10px;
       border-radius: 999px;
-      background: var(--color-accent-tint);
+      background: var(--color-chip);
       color: var(--color-accent-deep);
       font-size: 12px;
     }

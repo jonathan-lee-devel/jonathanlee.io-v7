@@ -29,6 +29,7 @@ export interface NavItem {
   `,
   styles: `
     .header {
+      --color-rule: var(--rule-hero);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;

@@ -41,7 +41,7 @@ import { LaneRow } from '../lane-row/lane-row';
     .tags li {
       padding: 3px 10px;
       border-radius: 999px;
-      background: var(--color-accent-tint);
+      background: var(--color-chip);
       color: var(--color-accent-deep);
     }
     @media (max-width: 900px) {

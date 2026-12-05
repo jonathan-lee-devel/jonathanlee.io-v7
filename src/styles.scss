@@ -1,9 +1,9 @@
-// Design tokens — "editorial" palette: pure white × cobalt, with an inky dark counterpart.
+// Design tokens — "editorial" palette: cobalt on a sequence of blue paper tones,
+// with an inky dark counterpart.
 // Theme resolution: explicit [data-theme] on <html> (set by ThemeService and the
 // pre-paint script in index.html) wins; otherwise follow the OS preference.
 @mixin dark-tokens {
   color-scheme: dark;
-  --color-bg: #0b0c10;
   --color-ink: #f2f2f4;
   --color-body: #c9cad1;
   --color-muted: #9a9ca8;
@@ -11,13 +11,24 @@
   --color-accent: #8aa0ff;
   --color-accent-deep: #c3cdff;
   --color-accent-soft: #3d4a8c;
-  --color-accent-tint: #121731;
-  --color-accent-rule: #232b52;
+  --color-chip: #121731;
+  --color-control: transparent;
+
+  // Dark keeps a quiet rhythm: base ink for most sections, deep navy for Skills/Education.
+  --surface-hero: #0b0c10;
+  --surface-experience: #0b0c10;
+  --surface-skills: #121731;
+  --surface-projects: #0b0c10;
+  --surface-education: #121731;
+  --rule-hero: #24262e;
+  --rule-experience: #24262e;
+  --rule-skills: #232b52;
+  --rule-projects: #24262e;
+  --rule-education: #232b52;
 }
 
 :root {
   color-scheme: light;
-  --color-bg: #ffffff;
   --color-ink: #0a0a0a;
   --color-body: #2a2a2a;
   --color-muted: #5c5c5c;
@@ -25,8 +36,21 @@
   --color-accent: #1f3fd8;
   --color-accent-deep: #142a9e;
   --color-accent-soft: #b9c4f4;
-  --color-accent-tint: #eef1fd;
-  --color-accent-rule: #d6ddf9;
+  // Small raised elements (tags, badge) and controls sit on white over the blue surfaces.
+  --color-chip: #ffffff;
+  --color-control: #ffffff;
+
+  // Section surfaces: alternating shades of blue (hue 221–226°), each with a matching divider.
+  --surface-hero: #e6ecff;
+  --surface-experience: #f3f6ff;
+  --surface-skills: #dfe8fd;
+  --surface-projects: #ecf2ff;
+  --surface-education: #d8e2fb;
+  --rule-hero: #ccd7fa;
+  --rule-experience: #dce3fa;
+  --rule-skills: #c3d1f7;
+  --rule-projects: #d2def8;
+  --rule-education: #bdcbf3;
   // Solid brand surface (footer, skip link) — identical in both themes.
   --color-brand: #1f3fd8;
   --color-on-accent: #ffffff;
@@ -65,7 +89,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-bg);
+  background: var(--surface-hero);
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 17px;

@@ -1,10 +1,18 @@
 import { booleanAttribute, Component, computed, input } from '@angular/core';
 
 /** Numbered top-level section: "01 / 04" in the label lane, title, then projected rows. */
+export type SectionSurface = 'experience' | 'skills' | 'projects' | 'education';
+
 @Component({
   selector: 'app-page-section',
   template: `
-    <section class="section" [class.tinted]="tinted()" [id]="sectionId()" [attr.aria-labelledby]="headingId()">
+    <section
+      class="section"
+      [id]="sectionId()"
+      [attr.aria-labelledby]="headingId()"
+      [style.background]="'var(--surface-' + surface() + ')'"
+      [style.--color-rule]="'var(--rule-' + surface() + ')'"
+    >
       <div class="header">
         <p class="index label" aria-hidden="true">{{ counter() }}</p>
         <h2 class="title" [id]="headingId()">{{ heading() }}</h2>
@@ -25,10 +33,6 @@ import { booleanAttribute, Component, computed, input } from '@angular/core';
       flex-wrap: wrap;
       align-items: baseline;
       padding-bottom: 56px;
-    }
-    .tinted {
-      background: var(--color-accent-tint);
-      --color-rule: var(--color-accent-rule);
     }
     .index {
       width: var(--lane);
@@ -59,8 +63,8 @@ export class PageSection {
   readonly total = input.required<number>();
   /** Close the list with a hairline under the last row. */
   readonly ruled = input(false, { transform: booleanAttribute });
-  /** Pale cobalt surface, used to alternate section rhythm. */
-  readonly tinted = input(false, { transform: booleanAttribute });
+  /** Which blue surface tone (and matching divider colour) the section sits on. */
+  readonly surface = input.required<SectionSurface>();
 
   protected readonly headingId = computed(() => `${this.sectionId()}-heading`);
   protected readonly counter = computed(

@@ -24,7 +24,7 @@ import { ThemeService } from '../../theme/theme.service';
       padding: 0;
       border: 1px solid var(--color-rule);
       border-radius: 50%;
-      background: transparent;
+      background: var(--color-control);
       color: var(--color-ink);
       cursor: pointer;
       transition: border-color 0.2s, color 0.2s;
