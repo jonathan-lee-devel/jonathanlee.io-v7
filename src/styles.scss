@@ -63,7 +63,8 @@
 
   --gutter: clamp(24px, 8.33vw, 120px);
   --lane: 320px;
-  --section-space: clamp(64px, 8vw, 96px);
+  --section-space-top: 24px;
+  --section-space-bottom: 32px;
 }
 
 :root[data-theme='dark'] {

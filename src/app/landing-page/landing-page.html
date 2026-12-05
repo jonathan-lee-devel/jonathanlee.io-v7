@@ -40,7 +40,7 @@
 
   <app-page-section sectionId="education" surface="education" heading="Education" [index]="4" [total]="nav.length">
     @for (degree of education; track degree.degree) {
-      <app-timeline-entry [period]="degree.period" [location]="degree.location" [heading]="degree.degree">
+      <app-timeline-entry [period]="degree.period" [location]="degree.location" [heading]="degree.degree" tight>
         <p class="muted">{{ degree.institution }}</p>
       </app-timeline-entry>
     }

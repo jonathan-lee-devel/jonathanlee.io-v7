@@ -30,6 +30,9 @@ import { LaneRow } from '../lane-row/lane-row';
       display: block;
       --lane-row-padding: 40px 0 48px;
     }
+    :host:last-child {
+      --lane-row-padding: 40px 0 8px;
+    }
     .tags {
       display: flex;
       flex-wrap: wrap;

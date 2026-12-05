@@ -16,7 +16,7 @@ import { Component } from '@angular/core';
     :host {
       display: flex;
       align-items: var(--lane-row-align, flex-start);
-      padding: var(--lane-row-padding, 32px 0 40px);
+      padding: var(--lane-row-padding, 32px 0 8px);
       border-top: 1px solid var(--color-rule);
     }
     .lane {

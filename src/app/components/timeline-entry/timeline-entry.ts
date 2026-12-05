@@ -1,5 +1,5 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component, input } from '@angular/core';
+import { booleanAttribute, Component, input } from '@angular/core';
 import { LaneRow } from '../lane-row/lane-row';
 
 /** Dated entry (job, degree): period + location in the lane, heading and projected body on the right. */
@@ -28,7 +28,7 @@ import { LaneRow } from '../lane-row/lane-row';
           </span>
         }
       </div>
-      <div class="body"><ng-content /></div>
+      <div class="body" [class.tight]="tight()"><ng-content /></div>
     </app-lane-row>
   `,
   styles: `
@@ -94,6 +94,9 @@ import { LaneRow } from '../lane-row/lane-row';
       padding-top: 16px;
       color: var(--color-body);
     }
+    .body.tight {
+      padding-top: 8px;
+    }
   `,
 })
 export class TimelineEntry {
@@ -102,6 +105,8 @@ export class TimelineEntry {
   readonly heading = input.required<string>();
   readonly subheading = input<string>();
   readonly current = input(false);
+  /** Tighter heading-to-body spacing for a short one-line body, e.g. a degree's institution. */
+  readonly tight = input(false, { transform: booleanAttribute });
   /** Optional company logo shown after the heading. */
   readonly logo = input<string>();
   /** Accessible description of the logo, e.g. "Mastercard logo". */

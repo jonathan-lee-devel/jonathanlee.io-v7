@@ -28,8 +28,8 @@ import { ArrowLink } from '../arrow-link/arrow-link';
     .footer {
       display: flex;
       flex-direction: column;
-      gap: 96px;
-      padding: 112px var(--gutter) 48px;
+      gap: 32px;
+      padding: 40px var(--gutter) 24px;
       background: var(--color-brand);
       color: var(--color-on-accent);
     }

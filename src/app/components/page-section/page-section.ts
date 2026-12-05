@@ -24,7 +24,7 @@ export type SectionSurface = 'experience' | 'skills' | 'projects' | 'education';
   `,
   styles: `
     .section {
-      padding: var(--section-space) var(--gutter);
+      padding: var(--section-space-top) var(--gutter) var(--section-space-bottom);
       border-top: 1px solid var(--color-ink);
       scroll-margin-top: 24px;
     }
