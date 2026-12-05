@@ -24,7 +24,7 @@ describe('LandingPage', () => {
     expect(compiled.querySelector('h1')?.textContent).toContain('Jonathan Lee');
   });
 
-  it('should render one numbered section per nav item', () => {
+  it('should render one section per nav item', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const ids = [...compiled.querySelectorAll('main section[id]')].map((s) => s.id);
     expect(ids).toEqual(['experience', 'skills', 'projects', 'education']);

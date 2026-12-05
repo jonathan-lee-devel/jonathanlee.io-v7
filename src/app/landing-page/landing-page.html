@@ -10,7 +10,7 @@
     [links]="contactLinks"
   />
 
-  <app-page-section sectionId="experience" surface="experience" heading="Experience" [index]="1" [total]="nav.length">
+  <app-page-section sectionId="experience" surface="experience" heading="Experience">
     @for (role of roles; track $index) {
       <app-timeline-entry
         [period]="role.period"
@@ -26,19 +26,19 @@
     }
   </app-page-section>
 
-  <app-page-section sectionId="skills" surface="skills" heading="Skills" [index]="2" [total]="nav.length" ruled>
+  <app-page-section sectionId="skills" surface="skills" heading="Skills" ruled>
     @for (group of skillGroups; track group.label) {
       <app-skill-row [group]="group" />
     }
   </app-page-section>
 
-  <app-page-section sectionId="projects" surface="projects" heading="Selected Projects" [index]="3" [total]="nav.length">
+  <app-page-section sectionId="projects" surface="projects" heading="Selected Projects">
     @for (project of projects; track project.name) {
       <app-project-entry [project]="project" />
     }
   </app-page-section>
 
-  <app-page-section sectionId="education" surface="education" heading="Education" [index]="4" [total]="nav.length">
+  <app-page-section sectionId="education" surface="education" heading="Education">
     @for (degree of education; track degree.degree) {
       <app-timeline-entry [period]="degree.period" [location]="degree.location" [heading]="degree.degree" tight>
         <p class="muted">{{ degree.institution }}</p>
