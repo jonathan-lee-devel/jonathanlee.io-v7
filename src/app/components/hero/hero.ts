@@ -30,7 +30,7 @@ import { ArrowLink } from '../arrow-link/arrow-link';
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding: clamp(64px, 8vw, 120px) var(--gutter) 28px;
+      padding: clamp(32px, 3.3vw, 47px) var(--gutter) 28px;
     }
     .eyebrow {
       display: flex;
