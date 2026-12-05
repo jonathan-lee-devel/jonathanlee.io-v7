@@ -9,6 +9,8 @@ export interface Role {
   readonly location: string;
   readonly period: string;
   readonly current?: boolean;
+  /** Path to the company logo under /public, shown beside the company name. */
+  readonly logo?: string;
   readonly achievements: readonly string[];
 }
 
@@ -52,6 +54,7 @@ export const roles: readonly Role[] = [
   {
     position: 'Senior Software Engineer',
     company: 'Fidelity Investments',
+    logo: '/logos/fidelity.png',
     location: 'Galway, Ireland',
     period: 'Jan 2026 — Present',
     current: true,
@@ -64,6 +67,7 @@ export const roles: readonly Role[] = [
   {
     position: 'Software Engineer',
     company: 'Fidelity Investments',
+    logo: '/logos/fidelity.png',
     location: 'Galway, Ireland',
     period: 'Nov 2023 — Dec 2025',
     achievements: [
@@ -75,6 +79,7 @@ export const roles: readonly Role[] = [
   {
     position: 'Software Engineer',
     company: 'Mastercard',
+    logo: '/logos/mastercard.png',
     location: 'Dublin, Ireland',
     period: 'Jan 2023 — Nov 2023',
     achievements: [
@@ -86,6 +91,7 @@ export const roles: readonly Role[] = [
   {
     position: 'Software Engineer',
     company: 'Ericsson',
+    logo: '/logos/ericsson.png',
     location: 'Westmeath, Ireland',
     period: 'Nov 2021 — Jan 2023',
     achievements: [
@@ -97,6 +103,7 @@ export const roles: readonly Role[] = [
   {
     position: 'Undergraduate Software Developer',
     company: 'Jaguar Land Rover',
+    logo: '/logos/jaguar-land-rover.png',
     location: 'Clare, Ireland',
     period: 'Jan 2020 — Sep 2020',
     achievements: [

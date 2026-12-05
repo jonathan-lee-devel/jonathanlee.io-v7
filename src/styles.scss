@@ -13,6 +13,7 @@
   --color-accent-soft: #3d4a8c;
   --color-chip: #121731;
   --color-control: transparent;
+  --color-logo-ring: rgba(255, 255, 255, 0.12);
 
   // Dark keeps a quiet rhythm: base ink for most sections, deep navy for Skills/Education.
   --surface-hero: #0b0c10;
@@ -39,6 +40,8 @@
   // Small raised elements (tags, badge) and controls sit on white over the blue surfaces.
   --color-chip: #ffffff;
   --color-control: #ffffff;
+  // Hairline around the white company-logo tiles.
+  --color-logo-ring: rgba(0, 0, 0, 0.08);
 
   // Section surfaces: alternating shades of blue (hue 221–226°), each with a matching divider.
   --surface-hero: #e6ecff;

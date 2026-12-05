@@ -18,6 +18,8 @@
         [heading]="role.position"
         [subheading]="'at ' + role.company"
         [current]="!!role.current"
+        [logo]="role.logo"
+        [logoAlt]="role.company + ' logo'"
       >
         <app-bullet-list [items]="role.achievements" />
       </app-timeline-entry>

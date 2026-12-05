@@ -29,4 +29,17 @@ describe('LandingPage', () => {
     const ids = [...compiled.querySelectorAll('main section[id]')].map((s) => s.id);
     expect(ids).toEqual(['experience', 'skills', 'projects', 'education']);
   });
+
+  it('should show a company logo with alt text for every role', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const logos = [...compiled.querySelectorAll<HTMLImageElement>('#experience img')];
+    expect(logos.map((img) => img.alt)).toEqual([
+      'Fidelity Investments logo',
+      'Fidelity Investments logo',
+      'Mastercard logo',
+      'Ericsson logo',
+      'Jaguar Land Rover logo',
+    ]);
+    expect(logos[2].getAttribute('src')).toBe('/logos/mastercard.png');
+  });
 });
