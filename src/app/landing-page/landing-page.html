@@ -1,0 +1,55 @@
+<app-site-header [items]="nav" />
+
+<main id="main" tabindex="-1">
+  <app-hero
+    [name]="profile.name"
+    [headline]="profile.headline"
+    [bio]="profile.bio"
+    [currently]="profile.currently"
+    [location]="profile.location"
+    [links]="contactLinks"
+  />
+
+  <app-page-section sectionId="experience" surface="experience" heading="Experience" [index]="1" [total]="nav.length">
+    @for (role of roles; track $index) {
+      <app-timeline-entry
+        [period]="role.period"
+        [location]="role.location"
+        [heading]="role.position"
+        [subheading]="'at ' + role.company"
+        [current]="!!role.current"
+        [logo]="role.logo"
+        [logoAlt]="role.company + ' logo'"
+      >
+        <app-bullet-list [items]="role.achievements" />
+      </app-timeline-entry>
+    }
+  </app-page-section>
+
+  <app-page-section sectionId="skills" surface="skills" heading="Skills" [index]="2" [total]="nav.length" ruled>
+    @for (group of skillGroups; track group.label) {
+      <app-skill-row [group]="group" />
+    }
+  </app-page-section>
+
+  <app-page-section sectionId="projects" surface="projects" heading="Selected Projects" [index]="3" [total]="nav.length">
+    @for (project of projects; track project.name) {
+      <app-project-entry [project]="project" />
+    }
+  </app-page-section>
+
+  <app-page-section sectionId="education" surface="education" heading="Education" [index]="4" [total]="nav.length">
+    @for (degree of education; track degree.degree) {
+      <app-timeline-entry [period]="degree.period" [location]="degree.location" [heading]="degree.degree">
+        <p class="muted">{{ degree.institution }}</p>
+      </app-timeline-entry>
+    }
+  </app-page-section>
+</main>
+
+<app-contact-footer
+  [name]="profile.name"
+  [location]="profile.location"
+  [year]="profile.copyrightYear"
+  [links]="contactLinks"
+/>
