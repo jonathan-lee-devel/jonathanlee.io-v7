@@ -2,18 +2,26 @@ import { NgOptimizedImage } from '@angular/common';
 import { booleanAttribute, Component, input } from '@angular/core';
 import { LaneRow } from '../lane-row/lane-row';
 
-/** Dated entry (job, degree): period + location in the lane, heading and projected body on the right. */
+/**
+ * Dated entry (job, degree): period + location in the lane, heading and projected
+ * body on the right. With `timeline`, consecutive entries share a vertical rule
+ * with a dot per entry (solid for the current one).
+ */
 @Component({
   selector: 'app-timeline-entry',
   imports: [LaneRow, NgOptimizedImage],
+  host: {
+    '[class.timeline]': 'timeline()',
+    '[class.is-current]': 'current()',
+  },
   template: `
     <app-lane-row>
       <div lane class="meta">
-        <p class="label" [class.current]="current()">{{ period() }}</p>
+        <p class="label period">{{ period() }}</p>
         @if (current()) {
           <p class="badge label">Current role</p>
         }
-        <p class="location muted">{{ location() }}</p>
+        <p class="location">{{ location() }}</p>
       </div>
       <div class="title-row">
         <h3 class="heading">
@@ -34,30 +42,35 @@ import { LaneRow } from '../lane-row/lane-row';
   styles: `
     :host {
       display: block;
+      position: relative;
     }
     .meta {
       display: flex;
       flex-direction: column;
       gap: 8px;
+      padding-top: 7px;
     }
-    .current {
+    :host(.is-current) .period {
       color: var(--color-accent);
     }
     .badge {
       align-self: flex-start;
       padding: 2px 10px;
+      border: 1px solid var(--color-accent-line);
       border-radius: 999px;
-      background: var(--color-chip);
-      color: var(--color-accent-deep);
+      background: var(--color-accent-tint);
+      color: var(--color-accent);
       font-size: 12px;
+      line-height: 20px;
     }
     .location {
+      color: var(--color-muted);
       font-size: 15px;
-      line-height: 22px;
+      line-height: 18px;
     }
     /* Inline flow keeps the logo right after the last word when the heading wraps. */
     .title-row {
-      font-size: 24px;
+      font-size: 22px;
       line-height: 30px;
     }
     .logo {
@@ -80,7 +93,7 @@ import { LaneRow } from '../lane-row/lane-row';
     }
     .heading {
       display: inline;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 600;
       line-height: 30px;
       letter-spacing: -0.02em;
@@ -91,30 +104,85 @@ import { LaneRow } from '../lane-row/lane-row';
     }
     .body {
       max-width: 760px;
-      padding-top: 16px;
+      padding-top: 14px;
       color: var(--color-body);
+      font-size: 16px;
+      line-height: 26px;
     }
     .body.tight {
-      padding-top: 8px;
+      padding-top: 6px;
+      font-size: 16px;
     }
-    @media (max-width: 600px) {
+
+    /* Timeline: the rule runs down the lane's left edge, with a dot beside the period. */
+    :host(.timeline) {
+      --lane-row-align: stretch;
+    }
+    :host(.timeline) .meta {
+      position: relative;
+      /* Fill the stretched lane so the rule joins the next entry. */
+      height: 100%;
+      padding-left: 28px;
+      border-left: 1px solid var(--color-timeline);
+    }
+    :host(.timeline) .meta::before {
+      content: '';
+      position: absolute;
+      left: -6.5px;
+      top: 9px;
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--color-accent);
+      border-radius: 50%;
+      background: var(--color-bg);
+    }
+    :host(.timeline.is-current) .meta::before {
+      background: var(--color-accent);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 15%, transparent);
+    }
+    :host(.timeline:not(:last-child)) .body {
+      padding-bottom: 40px;
+    }
+
+    @media (max-width: 900px) {
+      /* Stacked: the rule moves to the whole entry so it runs past the body. */
       :host {
-        --lane-row-padding: 20px 0 24px;
+        --lane-row-gap: 14px;
+      }
+      :host(.timeline) {
+        padding-left: 24px;
+        border-left: 1px solid var(--color-timeline);
+      }
+      :host(.timeline) .meta {
+        position: static;
+        height: auto;
+        padding-left: 0;
+        border-left: none;
+      }
+      :host(.timeline) .meta::before {
+        top: 2px;
+      }
+      :host(.timeline.is-current) .meta::before {
+        top: 7px;
+      }
+      :host(.timeline:not(:last-child)) .body {
+        padding-bottom: 36px;
       }
       /* Period left, location right; the current-role badge sits on its own line above. */
       .meta {
         display: grid;
         grid-template-columns: 1fr auto;
         align-items: center;
-        gap: 12px;
+        gap: 14px 12px;
+        padding-top: 0;
       }
       .badge {
         grid-row: 1;
         grid-column: 1 / -1;
         justify-self: start;
-        padding: 0 8px;
-        font-size: 11px;
-        line-height: 18px;
+      }
+      .period {
+        color: var(--color-muted);
       }
       .location {
         font-size: 13px;
@@ -144,9 +212,8 @@ import { LaneRow } from '../lane-row/lane-row';
         height: 18px;
       }
       .body {
-        padding-top: 12px;
         font-size: 15px;
-        line-height: 22px;
+        line-height: 24px;
       }
       .body.tight {
         padding-top: 4px;
@@ -160,6 +227,8 @@ export class TimelineEntry {
   readonly heading = input.required<string>();
   readonly subheading = input<string>();
   readonly current = input(false);
+  /** Draw the entry on a vertical timeline (consecutive entries join up). */
+  readonly timeline = input(false, { transform: booleanAttribute });
   /** Tighter heading-to-body spacing for a short one-line body, e.g. a degree's institution. */
   readonly tight = input(false, { transform: booleanAttribute });
   /** Optional company logo shown after the heading. */

@@ -6,15 +6,15 @@ import { ArrowLink } from '../arrow-link/arrow-link';
   selector: 'app-contact-footer',
   imports: [ArrowLink],
   template: `
-    <footer class="footer" aria-labelledby="contact-heading">
+    <footer id="contact" class="footer" aria-labelledby="contact-heading">
       <div class="cta">
         <div class="headline">
-          <p class="label">Get in touch</p>
+          <p class="label eyebrow">Get in touch</p>
           <h2 id="contact-heading" class="title">Let's build<br />something.</h2>
         </div>
         <ul class="links">
           @for (link of links(); track link.href) {
-            <li><a appArrowLink [href]="link.href">{{ link.label }}</a></li>
+            <li><a appArrowLink class="pill" [href]="link.href">{{ link.label }}</a></li>
           }
         </ul>
       </div>
@@ -26,15 +26,34 @@ import { ArrowLink } from '../arrow-link/arrow-link';
   `,
   styles: `
     .footer {
+      position: relative;
       display: flex;
       flex-direction: column;
-      gap: 32px;
-      padding: 40px var(--gutter) 24px;
+      gap: 96px;
+      padding: 112px var(--gutter) 40px;
+      overflow: clip;
       background: var(--color-brand);
       color: var(--color-on-accent);
+      scroll-margin-top: 24px;
+    }
+    /* Oversized outline circle bleeding off the top-right corner. */
+    .footer::before {
+      content: '';
+      position: absolute;
+      top: -300px;
+      right: -200px;
+      width: 720px;
+      height: 720px;
+      border: 1px solid rgb(255 255 255 / 15%);
+      border-radius: 50%;
+      pointer-events: none;
     }
     .footer :focus-visible {
       outline-color: var(--color-on-accent);
+    }
+    .cta,
+    .legal {
+      position: relative;
     }
     .cta {
       display: flex;
@@ -46,28 +65,40 @@ import { ArrowLink } from '../arrow-link/arrow-link';
     .headline {
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 32px;
+    }
+    .eyebrow,
+    .legal {
+      color: rgb(255 255 255 / 80%);
     }
     .title {
-      font-size: clamp(56px, 7.8vw, 112px);
-      font-weight: 700;
-      line-height: 0.93;
-      letter-spacing: -0.05em;
+      font-size: clamp(56px, 8.9vw, 128px);
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: -0.06em;
     }
     .links {
       display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 16px;
-      font-size: 24px;
-      font-weight: 500;
-      line-height: 30px;
-      letter-spacing: -0.01em;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 12px;
     }
-    @media (max-width: 900px) {
-      .links {
-        align-items: flex-start;
-      }
+    .pill {
+      display: block;
+      padding: 12px 20px;
+      border: 1px solid rgb(255 255 255 / 40%);
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 20px;
+      text-decoration: none;
+      transition:
+        background-color 0.2s,
+        border-color 0.2s;
+    }
+    .pill:hover {
+      border-color: var(--color-on-accent);
+      background: rgb(255 255 255 / 10%);
     }
     .legal {
       display: flex;
@@ -75,35 +106,41 @@ import { ArrowLink } from '../arrow-link/arrow-link';
       justify-content: space-between;
       gap: 8px 24px;
       padding-top: 24px;
-      border-top: 1px solid rgb(255 255 255 / 50%);
+      border-top: 1px solid rgb(255 255 255 / 15%);
     }
     @media (max-width: 600px) {
       .footer {
-        gap: 28px;
-        padding: 32px var(--gutter) 24px;
+        gap: 36px;
+        padding: 72px var(--gutter) 28px;
+      }
+      .footer::before {
+        top: -140px;
+        right: -170px;
+        width: 360px;
+        height: 360px;
       }
       .cta {
-        gap: 28px;
+        gap: 36px;
       }
       .headline {
-        gap: 20px;
+        gap: 16px;
       }
       .title {
-        font-size: 60px;
-        line-height: 58px;
+        font-size: 56px;
+        line-height: 56px;
       }
       .links {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 12px 24px;
-        font-size: 18px;
-        line-height: 24px;
+        gap: 8px;
+        padding-bottom: 0;
+      }
+      .pill {
+        padding: 12px 18px;
       }
       .legal {
         flex-direction: column;
         gap: 6px;
         padding-top: 20px;
-        font-size: 11px;
+        font-size: 12px;
       }
     }
   `,

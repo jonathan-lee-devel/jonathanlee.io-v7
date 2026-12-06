@@ -22,7 +22,7 @@ import { ThemeService } from '../../theme/theme.service';
       width: 40px;
       height: 40px;
       padding: 0;
-      border: 1px solid var(--color-rule);
+      border: 1px solid var(--color-control-border);
       border-radius: 50%;
       background: var(--color-control);
       color: var(--color-ink);
@@ -44,8 +44,8 @@ import { ThemeService } from '../../theme/theme.service';
     }
     @media (max-width: 600px) {
       .toggle {
-        width: 36px;
-        height: 36px;
+        width: 44px;
+        height: 44px;
       }
       svg {
         width: 16px;

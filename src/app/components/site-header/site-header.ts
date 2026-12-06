@@ -13,7 +13,8 @@ export interface NavItem {
     <a class="skip-link label" href="#main">Skip to content</a>
     <header class="header">
       <a class="wordmark" href="/" aria-label="jonathanlee.io — home">
-        jonathanlee<span class="accent">.io</span>
+        <span class="mark" aria-hidden="true"></span>
+        <span>jonathanlee<span class="accent">.io</span></span>
       </a>
       <div class="actions">
         <nav aria-label="Primary">
@@ -23,25 +24,37 @@ export interface NavItem {
             }
           </ul>
         </nav>
+        <a class="cta" href="#contact">Get in touch</a>
         <app-theme-toggle />
       </div>
     </header>
   `,
   styles: `
     .header {
-      --color-rule: var(--rule-hero);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 16px 40px;
-      padding: 36px var(--gutter);
+      padding: 28px var(--gutter);
       border-bottom: 1px solid var(--color-rule);
+      background: var(--color-bg);
     }
     .wordmark {
-      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      line-height: 22px;
       letter-spacing: -0.02em;
       text-decoration: none;
+    }
+    .mark {
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+      border-radius: 3px;
+      background: var(--color-accent);
     }
     .accent {
       color: var(--color-accent);
@@ -62,11 +75,30 @@ export interface NavItem {
     .nav a:hover {
       color: var(--color-accent);
     }
+    .cta {
+      flex-shrink: 0;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--color-brand);
+      color: var(--color-on-accent);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 20px;
+      text-decoration: none;
+    }
+    .cta:hover {
+      background: color-mix(in srgb, var(--color-brand) 88%, black);
+    }
+    @media (max-width: 900px) {
+      .cta {
+        display: none;
+      }
+    }
     @media (max-width: 600px) {
       /* Wordmark and toggle share the top row; the nav spans the row beneath. */
       .header {
-        gap: 12px 0;
-        padding: 16px var(--gutter) 14px;
+        gap: 4px 0;
+        padding: 12px var(--gutter) 2px;
       }
       .actions {
         display: contents;
@@ -77,7 +109,13 @@ export interface NavItem {
       }
       .nav {
         justify-content: space-between;
-        gap: 8px 16px;
+        gap: 0 16px;
+        font-size: 12px;
+      }
+      /* Full-height tap targets. */
+      .nav a {
+        display: block;
+        padding: 14px 0;
       }
     }
     .skip-link {

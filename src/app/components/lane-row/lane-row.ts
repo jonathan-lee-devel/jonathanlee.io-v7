@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 
 /**
- * The page's core layout primitive: a hairline-divided row with a fixed-width
- * label lane on the left and content on the right. Stacks on narrow screens.
+ * The page's core layout primitive: a row with a fixed-width label lane on the
+ * left and content on the right. Stacks on narrow screens. Hosts tune it via
+ * the --lane-row-* custom properties.
  *
  * Usage: <app-lane-row><div lane>…</div> …content…</app-lane-row>
  */
@@ -16,8 +17,8 @@ import { Component } from '@angular/core';
     :host {
       display: flex;
       align-items: var(--lane-row-align, flex-start);
-      padding: var(--lane-row-padding, 32px 0 8px);
-      border-top: 1px solid var(--color-rule);
+      padding: var(--lane-row-padding, 0);
+      border-top: var(--lane-row-border, none);
     }
     .lane {
       width: var(--lane);
@@ -35,7 +36,6 @@ import { Component } from '@angular/core';
       }
       .lane {
         width: auto;
-        order: var(--lane-row-lane-order, 0);
       }
     }
   `,

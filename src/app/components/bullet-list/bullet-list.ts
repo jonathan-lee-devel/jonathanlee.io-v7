@@ -26,19 +26,15 @@ import { Component, input } from '@angular/core';
       top: 10px;
       width: 6px;
       height: 6px;
+      border-radius: 1.5px;
       background: var(--color-accent);
     }
     @media (max-width: 600px) {
-      .list {
-        gap: 8px;
-      }
       li {
-        padding-left: 17px;
+        padding-left: 18px;
       }
       li::before {
         top: 9px;
-        width: 5px;
-        height: 5px;
       }
     }
   `,
