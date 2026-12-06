@@ -5,6 +5,7 @@ import { LaneRow } from '../lane-row/lane-row';
 @Component({
   selector: 'app-skill-row',
   imports: [LaneRow],
+  host: { class: 'reveal-fade' },
   template: `
     <app-lane-row>
       <h3 lane class="label category">{{ group().label }}</h3>

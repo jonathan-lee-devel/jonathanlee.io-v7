@@ -6,6 +6,7 @@ import { ArrowLink } from '../arrow-link/arrow-link';
 @Component({
   selector: 'app-project-entry',
   imports: [ArrowLink],
+  host: { class: 'reveal' },
   template: `
     <article class="card">
       <div class="text">
@@ -39,6 +40,10 @@ import { ArrowLink } from '../arrow-link/arrow-link';
       border: 1px solid var(--color-card-border);
       border-radius: 20px;
       background: var(--color-card);
+      transition: border-color 0.2s;
+    }
+    .card:hover {
+      border-color: var(--color-accent-line);
     }
     .text {
       display: flex;

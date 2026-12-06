@@ -13,7 +13,7 @@ import { Component, computed, input } from '@angular/core';
   },
   template: `
     <ng-content />
-    <span aria-hidden="true">&nbsp;↗</span>
+    &nbsp;<span class="arrow" aria-hidden="true">↗</span>
     @if (external()) {
       <span class="sr-only">(opens in a new tab)</span>
     }
@@ -27,6 +27,14 @@ import { Component, computed, input } from '@angular/core';
     }
     :host(:hover) {
       text-decoration-thickness: 2px;
+    }
+    .arrow {
+      display: inline-block;
+      transition: transform 0.15s ease-out;
+    }
+    :host(:hover) .arrow,
+    :host(:focus-visible) .arrow {
+      transform: translate(2px, -2px);
     }
   `,
 })

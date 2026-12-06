@@ -158,3 +158,50 @@ a {
 main:focus {
   outline: none;
 }
+
+// Motion — short and subtle. Everything here is opt-in via a class and is
+// skipped entirely for people who prefer reduced motion.
+// .enter: one-off entrance on load; stagger with --enter-index.
+// .reveal / .reveal-fade: fade in as the element scrolls into view (scroll-driven,
+// so no JS; browsers without support simply show the element).
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: rise 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--enter-index, 0) * 60ms);
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal,
+    .reveal-fade {
+      animation: rise cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+
+    // Opacity only, so stacked timeline entries keep their rule joined up.
+    .reveal-fade {
+      animation-name: fade;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

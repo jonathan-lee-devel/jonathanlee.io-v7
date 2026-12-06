@@ -93,10 +93,12 @@ import { ArrowLink } from '../arrow-link/arrow-link';
       line-height: 20px;
       text-decoration: none;
       transition:
-        background-color 0.2s,
-        border-color 0.2s;
+        background-color 0.15s,
+        border-color 0.15s,
+        transform 0.15s;
     }
     .pill:hover {
+      transform: translateY(-1px);
       border-color: var(--color-on-accent);
       background: rgb(255 255 255 / 10%);
     }

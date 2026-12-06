@@ -27,7 +27,7 @@ import { ThemeService } from '../../theme/theme.service';
       background: var(--color-control);
       color: var(--color-ink);
       cursor: pointer;
-      transition: border-color 0.2s, color 0.2s;
+      transition: border-color 0.15s, color 0.15s;
     }
     .toggle:hover {
       border-color: var(--color-accent);
@@ -41,6 +41,10 @@ import { ThemeService } from '../../theme/theme.service';
       stroke-width: 1.75;
       stroke-linecap: round;
       stroke-linejoin: round;
+      transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .toggle:hover svg {
+      transform: rotate(20deg);
     }
     @media (max-width: 600px) {
       .toggle {

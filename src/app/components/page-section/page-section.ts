@@ -5,7 +5,7 @@ import { booleanAttribute, Component, computed, input } from '@angular/core';
   selector: 'app-page-section',
   template: `
     <section class="section" [class.band]="band()" [id]="sectionId()" [attr.aria-labelledby]="headingId()">
-      <header class="header">
+      <header class="header reveal">
         <p class="eyebrow label">{{ eyebrow() }}</p>
         <h2 class="title" [id]="headingId()">{{ heading() }}</h2>
       </header>

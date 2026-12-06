@@ -11,6 +11,7 @@ import { LaneRow } from '../lane-row/lane-row';
   selector: 'app-timeline-entry',
   imports: [LaneRow, NgOptimizedImage],
   host: {
+    class: 'reveal-fade',
     '[class.timeline]': 'timeline()',
     '[class.is-current]': 'current()',
   },

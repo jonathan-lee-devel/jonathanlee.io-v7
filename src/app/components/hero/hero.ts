@@ -7,9 +7,9 @@ import { ArrowLink } from '../arrow-link/arrow-link';
   imports: [ArrowLink],
   template: `
     <section class="hero" aria-labelledby="hero-name">
-      <p class="eyebrow label"><span class="dot" aria-hidden="true"></span>{{ headline() }}</p>
-      <h1 id="hero-name" class="name">{{ name() }}<span class="stop">.</span></h1>
-      <div class="footer">
+      <p class="eyebrow label enter"><span class="dot" aria-hidden="true"></span>{{ headline() }}</p>
+      <h1 id="hero-name" class="name enter" style="--enter-index: 1">{{ name() }}<span class="stop">.</span></h1>
+      <div class="footer enter" style="--enter-index: 2">
         <div class="intro">
           <p class="bio">{{ bio() }}</p>
           <p class="currently">{{ currently() }}</p>
@@ -117,10 +117,12 @@ import { ArrowLink } from '../arrow-link/arrow-link';
       line-height: 20px;
       text-decoration: none;
       transition:
-        border-color 0.2s,
-        background-color 0.2s;
+        border-color 0.15s,
+        background-color 0.15s,
+        transform 0.15s;
     }
     .button:hover {
+      transform: translateY(-1px);
       border-color: var(--color-accent);
       text-decoration: none;
     }

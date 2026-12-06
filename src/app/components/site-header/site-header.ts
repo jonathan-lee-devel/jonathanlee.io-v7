@@ -71,6 +71,7 @@ export interface NavItem {
     }
     .nav a {
       text-decoration: none;
+      transition: color 0.15s;
     }
     .nav a:hover {
       color: var(--color-accent);
@@ -85,8 +86,12 @@ export interface NavItem {
       font-weight: 600;
       line-height: 20px;
       text-decoration: none;
+      transition:
+        background-color 0.15s,
+        transform 0.15s;
     }
     .cta:hover {
+      transform: translateY(-1px);
       background: color-mix(in srgb, var(--color-brand) 88%, black);
     }
     @media (max-width: 900px) {
